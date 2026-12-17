@@ -1,0 +1,39 @@
+# Dataset (TuSimple raw images & JSON labels ~1.1 GB)
+tusimple_labeled_compact/
+
+# Videos & generated video exports
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.webm
+artifacts/demo_exports/
+
+# Large regenerable classical ML model (>75 MB; regenerate via: python lane_engine.py --train-baseline2)
+artifacts/baseline2_rf.joblib
+
+# Exclude non-English chart / original coursework files
+artifacts/learning_curves.png
+240291025_EmirhanARIKAN_*
+*.pdf
+
+# Python / Virtual Environments / Caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+*.tmp

@@ -1,0 +1,92 @@
+{
+  "project": "Real-Time Lane Line Segmentation: Classical Computer Vision vs. Lightweight U-Net-Small",
+  "environment": {
+    "python": "3.14.7",
+    "pytorch": "2.14.1+cu130",
+    "opencv": "4.14.0",
+    "device": "cuda"
+  },
+  "data": {
+    "source": "TuSimple Lane Detection (train_set + test_set)",
+    "raw_total_samples": 6408,
+    "clean_pool_samples": 5582,
+    "selected_samples": 5580,
+    "lighting_group_counts": {
+      "Shadowed / Partial Shadow": 1860,
+      "Normal Lighting": 1860,
+      "High Brightness": 1860
+    },
+    "image_size": [
+      512,
+      256
+    ],
+    "cleaning_summary": {
+      "scanned": 6408,
+      "corrupt_removed": 0,
+      "missing_label_removed": 0,
+      "blur_removed": 0,
+      "phash_duplicate_removed": 826
+    },
+    "privacy_summary": {
+      "images_anonymized": 11,
+      "face_boxes": 11,
+      "plate_boxes": 0
+    },
+    "split_seed": 122,
+    "split_manifest_sha256": "626b332ac34eb190",
+    "split_counts": {
+      "train": 3908,
+      "val": 838,
+      "test": 834
+    }
+  },
+  "models": {
+    "baseline_1_hsv_hough": {
+      "params": {
+        "v_pct": 90.0,
+        "s_max": 60,
+        "hough_thresh": 16,
+        "min_line_len": 14,
+        "max_line_gap": 28,
+        "line_thickness": 6
+      },
+      "test_metrics": {
+        "IoU": 0.2541,
+        "Dice": 0.4053,
+        "Macro_F1": 0.6893,
+        "Recall": 0.417,
+        "Precision": 0.3942
+      },
+      "latency_ms": 3.03
+    },
+    "baseline_2_hsv_lbp_ml": {
+      "selected_classifier": "HSV + LBP + Random Forest",
+      "threshold": 0.7,
+      "test_metrics": {
+        "IoU": 0.2845,
+        "Dice": 0.443,
+        "Macro_F1": 0.7078,
+        "Recall": 0.4968,
+        "Precision": 0.3997
+      },
+      "latency_ms": 22.48
+    },
+    "advanced_unet_small": {
+      "trainable_params": 1942577,
+      "epochs": 25,
+      "loss": "0.5*WeightedBCE(pos_weight=4.0) + 0.5*SoftDiceLoss",
+      "selected_threshold": 0.7,
+      "val_brier_score": 0.0163,
+      "val_ece": 0.0136,
+      "test_metrics": {
+        "IoU": 0.6476,
+        "Dice": 0.7861,
+        "Macro_F1": 0.8882,
+        "Recall": 0.8177,
+        "Precision": 0.7569
+      },
+      "latency_ms": 7.58
+    }
+  },
+  "author": "Emirhan Arikan"
+}

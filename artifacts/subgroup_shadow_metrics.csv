@@ -1,0 +1,10 @@
+Subgroup,n,Method,IoU,Dice,Macro-F1,Recall,FP_Rate (%)
+Shadowed / Partial Shadow,260,Baseline 1: HSV + Hough,0.229,0.3726,0.6727,0.396,2.974
+Shadowed / Partial Shadow,260,Baseline 2: HSV + LBP + ML,0.2825,0.4406,0.708,0.4728,2.745
+Shadowed / Partial Shadow,260,U-Net-small,0.6358,0.7773,0.884,0.801,1.06
+Normal Lighting,272,Baseline 1: HSV + Hough,0.2446,0.3931,0.6833,0.3773,2.465
+Normal Lighting,272,Baseline 2: HSV + LBP + ML,0.2872,0.4463,0.7101,0.4604,2.739
+Normal Lighting,272,U-Net-small,0.6416,0.7817,0.8857,0.8119,1.206
+High Brightness,302,Baseline 1: HSV + Hough,0.2831,0.4413,0.7074,0.4702,2.933
+High Brightness,302,Baseline 2: HSV + LBP + ML,0.2838,0.4422,0.7055,0.5493,4.15
+High Brightness,302,U-Net-small,0.6626,0.797,0.8938,0.8363,1.164
